@@ -30,7 +30,7 @@ And yes — this is real.
 
 ## status
 [█████████] 100% — kernel
-[██░░░░░░░░] 20% — bootloader
-[█░░░░░░░░░] 10% — GUI
+[█████████] 100% — bootloader
+[██████    ] 50% — GUI
 ##MY Youtube channel
 https://www.youtube.com/@OneFreedomOS
