@@ -1,93 +1,75 @@
-<div align="center">
+⚡ OneFreedomOS
 
-# ⚡ OneFreedomOS `beta 0.5`
+Hobby x86 operating system written from scratch in Flat Assembler (FASM) and C.
+No Linux kernel. No GRUB. Just bare-metal x86, bootloaders, and real hardware quirks.
+🌐 Website: onefreedomos.site
 
-**A lightweight 32-bit graphical operating system written from scratch in pure Flat Assembler (FASM) and C.**
+📦 What's Actually in This Repo
 
-[![Language](https://shields.io)](https://flatassembler.net)
-[![Architecture](https://shields.io)]()
-[![License](https://shields.io)](LICENSE)
-[![Release](https://shields.io)](https://github.com)
 
-*No Linux kernel. No GRUB. No bloated frameworks. Just pure x86 hardware control, linear framebuffer graphics, and a custom kernel.*
+Edition	Mode	Status	Location
+DOS Edition 0.5
+	16-bit text mode	✅ Ready	Currently in kernel/
+beta 0.4
+	32-bit Protected Mode, LFB	🚀 Released	Previous GUI milestone
+beta 0.5
+	32-bit Protected Mode + UEFI	🛠️ In progress	Not in kernel/ yet
 
-</div>
+⚠️ Heads-up: if you open kernel/ right now, you're reading DOS Edition 0.5 — not the 32-bit graphical beta 0.5 build.
 
----
+🧠 About
 
-## 👨‍💻 About the Project
+I'm 12 and writing OneFreedomOS from scratch for x86 PCs — from an LGA 775 Pentium D test bench with a real floppy drive to modern machines.
+• 🖥️ x86 only — no ARM, no Raspberry Pi port
+• ⚙️ FASM first — boot code and low-level routines stay close to the metal
+• 🐞 Tested in Bochs (PC & Android) and on real iron
+• 🌐 Updates & notes — onefreedomos.site
 
-> *"I'm 12 years old. I write in C and assembly. This is NOT a joke. Yes, I code instead of playing games."*
+🗂️ Editions
 
-**OneFreedomOS** is an open-source operating system built from the ground up for x86 PCs — both vintage hardware and modern machines. **No ARM. No Raspberry Pi. Just pure x86.**
 
-Every single component—from the 512-byte boot sector to the linear framebuffer graphics and PS/2 drivers—is written directly for the hardware without third-party OS cores.
+💾 DOS Edition 0.5 — Ready
 
-> ⚠️ **Note on editions:** This repository contains the main **OneFreedomOS beta 0.5** graphical branch (32-bit Protected Mode, LFB GUI). The 16-bit text-mode *OneFreedomOS DOS Edition 0.5* is a separate branch and not part of this graphical kernel.
+• 16-bit text-mode edition
+• Lives in kernel/ for now so the repo matches real code, not vaporware
 
----
+🖼️ beta 0.4 — Released
 
-## ✨ Features (`beta 0.5`)
+• 32-bit Protected Mode with Linear Framebuffer (LFB) graphics
+• Graphical File Explorer
+• Direct PS/2 keyboard and mouse (IRQ 12)
 
-* 🖥️ **Minimalist 32-bit GUI:** Custom window manager rendered over a Linear Framebuffer (LFB) with RAM-based **Double Buffering** for flicker-free graphics.
-* 🖱️ **Direct Hardware Drivers:** Native PS/2 keyboard and mouse handling (`IRQ 12`) with hardware timeout protection.
-* 💾 **Standalone HDD Installer (In Progress):** Built-in **PCI bus scanner**, **ATA/AHCI** disk controller drivers, and **FAT32** filesystem support to install and boot directly from a hard drive without a USB stick.
-* 🚀 **Legacy BIOS & UEFI Boot:**
-  * Fixed Legacy bootloader with proper **BPB** structure for picky motherboards (LGA 775, LGA 1155, HP laptops).
-  * Native 64-bit **`BOOTX64.EFI`** bootloader written in pure FASM.
-* 📂 **Built-in Apps:** Graphical File Explorer, Notepad, and a Start menu.
+🚧 beta 0.5 — In Progress
 
----
+• 🔧 Standalone HDD installer: PCI scan, ATA/AHCI, FAT32
+• 🧩 Legacy boot sector fixes with proper BPB fields for picky BIOSes (LGA 775, LGA 1155, HP laptops)
+• 🚀 Native 64-bit BOOTX64.EFI written in FASM
 
-## 🗂️ Memory Map & Architecture
+🗺️ Memory Map (32-bit Branch)
 
-| Memory Address | Component | Description |
-| :--- | :--- | :--- |
-| `0x00007C00` | **Bootloader** | Primary 512-byte boot sector, segment setup, and disk sector loading |
-| `0x00008000` | **Kernel Space** | Main 32-bit OS kernel, GDT setup, and IDT interrupt handlers |
-| `0x00100000` | **Double Buffer** | Off-screen shadow buffer in RAM (1 MB+) for smooth rendering |
-| `LFB (VESA/GOP)` | **Video Memory** | Direct hardware video memory (24/32-bit TrueColor) |
 
----
+Address	Purpose
+0x00007C00
+	512-byte boot sector
+0x00008000
+	32-bit kernel, GDT, IDT
+0x00100000
+	Planned RAM buffer for double buffering
 
-## 🛠️ Building & Running
 
-### Prerequisites
-* **[FASM](https://flatassembler.net)** (Flat Assembler)
-* `mkisofs` (for generating the bootable `.iso` image)
-* **Bochs**, **QEMU**, or **VirtualBox** (or a real x86 PC)
+🔬 Test Bench
 
-### Quick Build (Windows)
-```bat
-git clone https://github.com
-cd OneFreedomOS
-build.bat
-```
+• Emulators: Bochs (PC & Android), VirtualBox
+• Hardware: Pentium D (LGA 775), 1 GB DDR2, working 1.44 MB floppy drive
 
-### Run in QEMU
-```bash
-qemu-system-i386 -cdrom OneFreedomOS.iso -m 64M -vga std
-```
+🧭 Roadmap to 1.0
 
----
+• 🪟 Custom window manager
+• ✨ Flicker-free double buffering
+• 🌐 TCP/IP stack
+• 💲 Native shell
+• 🐧 Basic Linux/POSIX compatibility layer
 
-## 🗺️ Roadmap
+📄 License
 
-- [x] **beta 0.3:** Protected Mode switch, A20 line activation, basic graphics, Start menu.
-- [x] **beta 0.4:** Double buffering, zero-flicker rendering, IRQ 12 mouse driver, graphical Explorer.
-- [ ] **beta 0.5 (Current):**
-  - [ ] Minimalist 32-bit window manager (GUI).
-  - [ ] PCI scanner, ATA/AHCI disk driver & FAT32 support.
-  - [ ] Native Hard Drive (HDD) installer.
-  - [ ] Native UEFI bootloader (`BOOTX64.EFI`).
-- [ ] **Release 1.0:** Multitasking, TCP/IP network stack, custom Shell, and basic POSIX compatibility layer.
-
----
-
-## 🤝 Contributing & License
-
-The kernel source code in `/kernel` is completely open-source under the **MIT License**. Feel free to fork, test it on real x86 hardware, or open an **Issue** if you find a bug!
-
-<div align="center">
-  <sub>Developed by <b>Andrey Morozov (OneFreedomOS-dev)</b> • Pure x86 Assembly & C</sub>
-</div>
+MIT — see LICENSE.
